@@ -1,7 +1,7 @@
 # Classical Shadow Tomography
 
 This project implements classical shadow tomography as introduced in
-Huang, Kueng, and Preskill (2020), and reproduces key numerical experiments
+Huang, Kueng, and Preskill (2020), and run some numerical experiments
 demonstrating efficient prediction of many observables from randomized
 measurements.
 
