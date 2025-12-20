@@ -10,6 +10,7 @@ Supports:
 import numpy as np
 from typing import List, Tuple, Optional
 
+rng = np.random.default_rng(42)
 # Try to use Stim for efficient Clifford simulation
 try:
     import stim
@@ -69,53 +70,6 @@ def measure_pauli(rho, basis, rng, noise_prob=0.0):
     # 4. Return eigenvalues {1, -1}
     outcomes = [1 if b == '0' else -1 for b in bitstring]
     return outcomes, basis
-
-# def measure_pauli(
-#     rho: np.ndarray,
-#     basis: List[str],
-#     rng: np.random.Generator,
-#     noise_prob: float = 0.0,
-# ) -> Tuple[List[int], List[str]]:
-#     """Measure rho in a product Pauli basis.
-
-#     Returns:
-#         outcomes: list of ±1 measurement results
-#         basis: measured Pauli basis per qubit
-#     """
-#     n = len(basis)
-#     outcomes = []
-
-#     for i, p in enumerate(basis):
-#         if p == "I":
-#             outcomes.append(1)
-#             continue
-
-#         # Reduced single-qubit density matrix
-#         rho_i = partial_trace(
-#             rho,
-#             keep=[i],
-#             dims=[2] * n,
-#         )
-
-#         eigvals, eigvecs = np.linalg.eigh(PAULI_MATRICES[p])
-#         probs = [
-#             np.real(eigvecs[:, j].conj().T @ rho_i @ eigvecs[:, j])
-#             for j in range(2)
-#         ]
-#         probs = np.maximum(probs, 0)
-#         probs = probs / np.sum(probs)
-        
-        
-#         outcome_index = rng.choice([0, 1], p=probs)
-#         outcome = int(np.sign(eigvals[outcome_index]))
-
-#         # Classical bit-flip noise
-#         if rng.random() < noise_prob:
-#             outcome *= -1
-
-#         outcomes.append(outcome)
-
-#     return outcomes, basis
 
 # -----------------------------------------------------------------------------
 # Random Clifford measurements

@@ -21,17 +21,19 @@ from typing import List, Tuple, Dict
 # -----------------------------------------------------------------------------
 
 def pauli_shadow_single(basis, outcomes):
-    single_qubit = {
+    # Standard Pauli matrices
+    paulis = {
         "X": np.array([[0, 1], [1, 0]], dtype=complex),
         "Y": np.array([[0, -1j], [1j, 0]], dtype=complex),
         "Z": np.array([[1, 0], [0, -1]], dtype=complex),
     }
 
-    rho_hat = None
+    rho_hat = np.array([[1.0]], dtype=complex)
     for p, o in zip(basis, outcomes):
-        # 'o' is already the eigenvalue (1 or -1) from the new measure_pauli
-        local = 0.5 * (np.eye(2) + 3.0 * o * single_qubit[p])
-        rho_hat = local if rho_hat is None else np.kron(rho_hat, local)
+        # o MUST be 1 or -1 here
+        # Correct linear map: (I + 3*o*P) / 2
+        local = 0.5 * (np.eye(2, dtype=complex) + 3.0 * float(o) * paulis[p])
+        rho_hat = np.kron(rho_hat, local)
 
     return rho_hat
 
