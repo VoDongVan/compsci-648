@@ -15,7 +15,6 @@ rng = np.random.default_rng(42)
 try:
     import stim
     _HAS_STIM = True
-    stim.seed(rng.integers(2**32 - 1))
 except ImportError:
     _HAS_STIM = False
 
@@ -85,7 +84,7 @@ def random_clifford_unitary(n: int, rng: np.random.Generator) -> np.ndarray:
     
     if _HAS_STIM:
         tableau = stim.Tableau.random(n)
-        return tableau.to_unitary_matrix()
+        return tableau.to_unitary_matrix(endian="little")
 
     # Fallback: Haar random unitary (slow, not Clifford)
     X = rng.normal(size=(dim, dim)) + 1j * rng.normal(size=(dim, dim))
