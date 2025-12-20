@@ -11,7 +11,7 @@ from itertools import product
 from typing import List
 
 # -----------------------------------------------------------------------------
-# Computational basis tomography
+# tomography
 # -----------------------------------------------------------------------------
 
 def full_state_tomography(rho_true: np.ndarray, shots_per_basis: int, rng: np.random.Generator) -> np.ndarray:
@@ -30,7 +30,7 @@ def full_state_tomography(rho_true: np.ndarray, shots_per_basis: int, rng: np.ra
     return rho_est
 
 # -----------------------------------------------------------------------------
-# Maximum likelihood tomography (optional placeholder)
+# Maximum likelihood tomography 
 # -----------------------------------------------------------------------------
 
 def maximum_likelihood_tomography(rho_init: np.ndarray, measurements: List[np.ndarray], outcomes: List[int], max_iter: int = 100) -> np.ndarray:

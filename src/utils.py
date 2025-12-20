@@ -44,12 +44,6 @@ def load_shadow_data(filename: str) -> Dict[str, Any]:
 # Performance metrics
 # -----------------------------------------------------------------------------
 
-# def fidelity(rho1: np.ndarray, rho2: np.ndarray) -> float:
-#     from scipy.linalg import sqrtm
-#     sqrt_rho1 = sqrtm(rho1)
-#     inner = sqrtm(sqrt_rho1 @ rho2 @ sqrt_rho1)
-#     return float(np.real(np.trace(inner)) ** 2)
-
 def fidelity(rho_hat, rho_true):
     # This is numerically stable for shadows with negative eigenvalues
     return np.real(np.trace(rho_hat @ rho_true))

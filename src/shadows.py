@@ -92,14 +92,6 @@ def clifford_shadows(
 # Observable estimation from shadows
 # -----------------------------------------------------------------------------
 
-# def estimate_observable(
-#     shadows: np.ndarray,
-#     observable: np.ndarray,
-# ) -> float:
-#     """Estimate expectation value Tr(O rho) from shadow."""
-#     return float(np.real(np.trace(observable @ shadows)))
-
-
 def estimate_many_observables(
     shadows: np.ndarray,
     observables: Dict[str, np.ndarray],
