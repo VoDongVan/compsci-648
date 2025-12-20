@@ -7,9 +7,15 @@ measurements.
 
 ## Setup
 
-Clone the repository and install dependencies:
+Clone the repository:
 
 ```bash
 git clone https://github.com/VoDongVan/compsci-648.git
 cd compsci-648
+
+Set up virtual environment:
+python -m venv myenv
+source myvenv/bin/activate
+
+Install dependencies:
 pip install -r requirements.txt
